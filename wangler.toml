@@ -1,7 +1,8 @@
-name = "xtb-testnet"
-main = "worker.js"
+
+name = "xtb-mainnet"
+main = "src/index.js"
 compatibility_date = "2026-01-01"
 
 [assets]
-directory = "."
+directory = "./public"
 binding = "ASSETS"
