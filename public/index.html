@@ -1,266 +1,161 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XTB • Pi Mainnet</title>
+  <title>منصة XTB • Pi Testnet</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #131c31;
-      --box: #1b2640;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --btn: #334155;
-      --ok: #10b981;
-      --err: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background: var(--bg);
-      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
     }
-    .panel {
+    .card {
       width: 100%;
-      max-width: 430px;
-      background: var(--card);
-      border-radius: 18px;
+      max-width: 460px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
       padding: 20px;
-      border: 1px solid rgba(255,255,255,0.08);
     }
     .badge {
       display: inline-block;
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      padding: 6px 12px;
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
       margin-bottom: 12px;
     }
-    h1 { margin: 0 0 8px; font-size: 22px; }
-    .lead { margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.6; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .stat { background: var(--box); border-radius: 12px; padding: 12px; }
-    .stat .k { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
-    .stat .v { font-size: 16px; font-weight: 700; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .box {
+      background: #0b1220;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .label { color: #94a3b8; font-size: 12px; }
+    .val { font-weight: 700; margin-top: 4px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
     button {
       border: 0;
-      border-radius: 12px;
-      padding: 13px 12px;
-      font-size: 15px;
+      border-radius: 10px;
+      padding: 12px 14px;
       font-weight: 700;
       cursor: pointer;
     }
-    .primary { background: var(--accent); color: #0b1120; }
-    .secondary { background: var(--btn); color: var(--text); }
-    .full { width: 100%; margin-bottom: 12px; }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: #f59e0b; color: #111827; flex: 1; }
+    .btn-secondary { background: #334155; color: #f8fafc; flex: 1; }
     .status {
-      background: var(--box);
-      border-radius: 12px;
+      margin-top: 14px;
+      background: #0b1220;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
       padding: 12px;
       font-size: 13px;
-      line-height: 1.6;
-      color: var(--muted);
-      min-height: 52px;
+      white-space: pre-wrap;
       word-break: break-word;
     }
-    .ok { color: var(--ok); }
-    .err { color: var(--err); }
   </style>
 </head>
 <body>
-  <main class="panel">
-    <div class="badge">XTB • Pi Mainnet</div>
-    <h1>منصة XTB لتداول العملات و Pi</h1>
-    <p class="lead">واجهة للربط مع شبكة Pi وإتمام المصادقة والمعاملات في بيئة Mainnet.</p>
+  <div class="card">
+    <span class="badge">XTB • Pi Testnet</span>
+    <h2>منصة XTB لتداول العملات و Pi</h2>
+    <p style="color:#94a3b8;font-size:14px;">
+      واجهة تجريبية للربط مع شبكة Pi واختبار المصادقة والمعاملات في بيئة Testnet.
+    </p>
 
     <div class="grid">
-      <div class="stat">
-        <div class="k">حالة البيئة</div>
-        <div class="v">Mainnet نشط</div>
-      </div>
-      <div class="stat">
-        <div class="k">زوج التداول</div>
-        <div class="v">PI / USDT</div>
-      </div>
-      <div class="stat">
-        <div class="k">الحساب</div>
-        <div class="v" id="accountText">غير متصل</div>
-      </div>
-      <div class="stat">
-        <div class="k">العملات المدعومة</div>
-        <div class="v">Pi • USD • EUR</div>
-      </div>
+      <div class="box"><div class="label">زوج التداول</div><div class="val">PI / USDT</div></div>
+      <div class="box"><div class="label">حالة البيئة</div><div class="val">Testnet نشط</div></div>
+      <div class="box"><div class="label">العملات المدعومة</div><div class="val">Pi • USD • EUR</div></div>
+      <div class="box"><div class="label">الحساب</div><div class="val" id="userLabel">غير متصل</div></div>
     </div>
 
     <div class="actions">
-      <button class="primary" id="connectBtn" type="button">ربط محفظة Pi</button>
-      <button class="secondary" id="payBtn" type="button" disabled>دفع 0.01 Pi</button>
+      <button class="btn-primary" id="authBtn" type="button">ربط محفظة Pi</button>
+      <button class="btn-secondary" id="payBtn" type="button">تجربة دفع 0.01 Pi</button>
     </div>
-    <button class="primary full" id="marketsBtn" type="button">الأسواق</button>
 
-    <div class="status" id="statusBox">
-      Pi SDK (Mainnet / sandbox: false). اضغط ربط محفظة Pi.
-    </div>
-  </main>
+    <div class="status" id="statusBox">جاهز للاختبار.</div>
+  </div>
 
   <script>
+    const API_BASE = ""; // اتركه فارغاً إذا كان Worker على نفس النطاق، أو ضع رابط Worker الكامل
     const statusBox = document.getElementById("statusBox");
-    const accountText = document.getElementById("accountText");
-    const connectBtn = document.getElementById("connectBtn");
-    const payBtn = document.getElementById("payBtn");
-    const marketsBtn = document.getElementById("marketsBtn");
-
+    const userLabel = document.getElementById("userLabel");
     let currentUser = null;
-    let sdkReady = false;
-    let authInFlight = false;
 
-    function setStatus(msg, type = "") {
-      statusBox.className = "status " + type;
-      statusBox.textContent = msg;
-    }
+    const setStatus = (msg) => { statusBox.textContent = msg; };
 
-    function initPiSdk() {
-      if (!window.Pi || typeof window.Pi.init !== "function") {
-        setStatus("تعذر تحميل Pi SDK. افتح الرابط داخل Pi Browser وتحقق من الاتصال.", "err");
-        return false;
-      }
-      try {
-        window.Pi.init({ version: "2.0", sandbox: false });
-        sdkReady = true;
-        return true;
-      } catch (err) {
-        setStatus("فشل تهيئة Pi SDK: " + (err?.message || String(err)), "err");
-        return false;
-      }
-    }
+    Pi.init({ version: "2.0", sandbox: true });
 
-    function withTimeout(promise, ms, label) {
-      return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new Error(label + " (انتهت المهلة)")), ms);
-        promise.then(
-          (val) => { clearTimeout(timer); resolve(val); },
-          (err) => { clearTimeout(timer); reject(err); }
-        );
+    async function postJson(path, body) {
+      const res = await fetch(`${API_BASE}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
       });
+      const text = await res.text();
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${text}`);
+      try { return JSON.parse(text); } catch { return { raw: text }; }
     }
 
-    async function onIncompletePaymentFound(payment) {
+    document.getElementById("authBtn").addEventListener("click", async () => {
       try {
-        setStatus("معالجة دفعة سابقة غير مكتملة: " + (payment?.identifier || ""), "ok");
-        await fetch("/api/complete", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            paymentId: payment?.identifier,
-            txid: payment?.transaction?.txid || null
-          })
+        setStatus("جاري المصادقة مع محفظة Pi...");
+        const auth = await Pi.authenticate(["username", "payments"], (incompletePayment) => {
+          postJson("/api/incomplete", { payment: incompletePayment }).catch(() => {});
         });
+        currentUser = auth.user;
+        userLabel.textContent = `@${currentUser.username}`;
+        setStatus(`تم ربط المحفظة بنجاح: @${currentUser.username}`);
       } catch (err) {
-        setStatus("تعذر إكمال الدفعة السابقة: " + (err?.message || String(err)), "err");
+        setStatus(`فشل الربط: ${err.message}`);
       }
-    }
+    });
 
-    async function connectWallet() {
-      if (authInFlight) return;
-      if (!sdkReady && !initPiSdk()) return;
-
-      authInFlight = true;
-      connectBtn.disabled = true;
-      setStatus("جاري المصادقة على شبكة Mainnet...");
-
+    document.getElementById("payBtn").addEventListener("click", async () => {
       try {
-        const auth = await withTimeout(
-          window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound),
-          15000,
-          "Pi.authenticate"
-        );
-
-        currentUser = auth?.user || null;
-        const username = currentUser?.username || "متصل";
-        accountText.textContent = username;
-        payBtn.disabled = false;
-        setStatus("تم ربط المحفظة بنجاح: " + username, "ok");
-      } catch (err) {
-        currentUser = null;
-        accountText.textContent = "غير متصل";
-        payBtn.disabled = true;
-        setStatus("فشلت المصادقة: " + (err?.message || String(err)), "err");
-      } finally {
-        authInFlight = false;
-        connectBtn.disabled = false;
-      }
-    }
-
-    async function payTest() {
-      if (!currentUser || !sdkReady) {
-        setStatus("اربط محفظة Pi أولاً قبل إتمام الدفع.", "err");
-        return;
-      }
-
-      payBtn.disabled = true;
-      setStatus("جاري إنشاء معاملة 0.01 Pi على Mainnet...");
-
-      try {
-        await window.Pi.createPayment(
+        if (!currentUser) {
+          setStatus("اربط محفظة Pi أولاً.");
+          return;
+        }
+        setStatus("جاري إنشاء معاملة 0.01 Pi...");
+        await Pi.createPayment(
           {
             amount: 0.01,
-            memo: "XTB Mainnet verification payment",
-            metadata: { app: "XTB", network: "mainnet" }
+            memo: "Testnet domain verification",
+            metadata: { user: currentUser.username, env: "testnet" }
           },
           {
             onReadyForServerApproval: async (paymentId) => {
-              setStatus("موافقة السيرفر على الدفعة: " + paymentId);
-              const res = await fetch("/api/approve", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId })
-              });
-              if (!res.ok) throw new Error("فشل /api/approve (" + res.status + ")");
+              setStatus(`اعتماد الدفعة من الخادم: ${paymentId}`);
+              await postJson("/api/approve", { paymentId });
             },
             onReadyForServerCompletion: async (paymentId, txid) => {
-              setStatus("إكمال الدفعة على السيرفر...");
-              const res = await fetch("/api/complete", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ paymentId, txid })
-              });
-              if (!res.ok) throw new Error("فشل /api/complete (" + res.status + ")");
-              setStatus("اكتملت المعاملة بنجاح. TXID: " + txid, "ok");
+              setStatus(`إتمام الدفعة من الخادم: ${txid}`);
+              await postJson("/api/complete", { paymentId, txid });
+              setStatus(`اكتملت المعاملة بنجاح.\nTXID: ${txid}`);
             },
-            onCancel: () => {
-              setStatus("تم إلغاء الدفع من المستخدم.");
-            },
-            onError: (err) => {
-              setStatus("خطأ أثناء الدفع: " + (err?.message || String(err)), "err");
-            }
+            onCancel: (paymentId) => setStatus(`تم إلغاء الدفعة: ${paymentId}`),
+            onError: (error) => setStatus(`خطأ في الدفع: ${error.message || error}`)
           }
         );
       } catch (err) {
-        setStatus("تعذر بدء الدفع: " + (err?.message || String(err)), "err");
-      } finally {
-        payBtn.disabled = false;
+        setStatus(`تعذر إتمام الدفع: ${err.message}`);
       }
-    }
-
-    connectBtn.addEventListener("click", connectWallet);
-    payBtn.addEventListener("click", payTest);
-    marketsBtn.addEventListener("click", () => {
-      setStatus("الأسواق النشطة: PI/USDT • سيولة Mainnet قيد التهيئة.");
-    });
-
-    window.addEventListener("load", () => {
-      initPiSdk();
     });
   </script>
 </body>
