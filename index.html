@@ -1,267 +1,271 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XTB - Xchange Time and Tasks Bank</title>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <title>XTB - تداول العملات و Pi (Testnet)</title>
   <style>
-    :root {
-      --bg: #0f0b1d;
-      --card: #1a1430;
-      --accent: #8b5cf6;
-      --accent-2: #f59e0b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --success: #10b981;
-      --border: rgba(255, 255, 255, 0.1);
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 48px; }
-    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 18px 0; border-bottom: 1px solid var(--border);
-    }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .logo {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #fff;
-    }
-    .brand h1 { font-size: 20px; }
-    .brand p { font-size: 12px; color: var(--muted); }
-    .btn {
-      border: none; border-radius: 10px; padding: 10px 16px; font-weight: 600;
-      cursor: pointer; transition: 0.2s ease; font-size: 14px;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-gold { background: var(--accent-2); color: #111827; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .status-bar {
-      margin-top: 16px; padding: 12px 16px; border-radius: 12px;
-      background: var(--card); border: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 13px;
-    }
-    .badge { padding: 4px 10px; border-radius: 999px; background: rgba(16, 185, 129, 0.15); color: var(--success); font-weight: 600; }
-    .hero {
-      margin-top: 24px; padding: 28px; border-radius: 18px;
-      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(245, 158, 11, 0.12));
-      border: 1px solid var(--border);
-    }
-    .hero h2 { font-size: 26px; margin-bottom: 8px; }
-    .hero p { color: var(--muted); max-width: 720px; margin-bottom: 18px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 18px; }
-    .stat-box { background: rgba(15, 11, 29, 0.65); padding: 14px; border-radius: 12px; border: 1px solid var(--border); }
-    .stat-box strong { display: block; font-size: 18px; color: var(--accent-2); }
-    .stat-box span { font-size: 12px; color: var(--muted); }
-    .section-title { margin: 28px 0 14px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      max-width: 640px;
+      margin: 20px auto;
+      background: #1e293b;
+      border-radius: 14px;
+      padding: 24px;
+      border: 1px solid #334155;
     }
-    .tag { font-size: 11px; color: var(--accent-2); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .card h3 { font-size: 17px; margin: 4px 0 6px; }
-    .card p { font-size: 13px; color: var(--muted); }
-    .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-weight: 700; }
-    .price { color: var(--accent-2); font-size: 16px; }
-    .fee-note { font-size: 11px; color: var(--muted); }
-    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-top: 12px; }
-    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 12px; }
-    input, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px;
+    .badge {
+      display: inline-block;
+      background: #0f172a;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 12px;
     }
-    #logBox {
-      margin-top: 24px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; font-size: 12px; color: var(--muted); max-height: 180px; overflow-y: auto;
+    h1 {
+      margin-top: 0;
+      color: #fbbf24;
+      font-size: 24px;
+    }
+    .lead {
+      color: #cbd5e1;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .box-label {
+      color: #94a3b8;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .box-value {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f8fafc;
+    }
+    .status {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .markets-box {
+      display: none;
+      margin-top: 12px;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 14px;
     }
   </style>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <div class="logo">XTB</div>
-        <div>
-          <h1>Xchange Time &amp; Tasks Bank</h1>
-          <p>Global Pi Micro-Tasks &amp; Digital Services Exchange</p>
-        </div>
-      </div>
-      <button id="authBtn" class="btn btn-primary" onclick="authenticatePioneer()">Connect Pi Wallet</button>
-    </header>
+  <div class="card">
+    <div class="badge">XTB • Pi Testnet</div>
+    <h1>منصة XTB لتداول العملات و Pi</h1>
+    <p class="lead">
+      واجهة تجريبية مخصصة للرواد للربط مع شبكة Pi واختبار المصادقة والمعاملات في بيئة Testnet.
+    </p>
 
-    <div class="status-bar">
-      <div>Network: <strong style="color:#a78bfa">Pi Mainnet</strong></div>
-      <div id="userStatus">Pioneer: Not connected</div>
-      <div class="badge" id="visitCounter">Verified Visits Logged: 1</div>
+    <div class="grid">
+      <div class="box">
+        <div class="box-label">حالة البيئة</div>
+        <div class="box-value">Testnet نشط</div>
+      </div>
+      <div class="box">
+        <div class="box-label">زوج التداول</div>
+        <div class="box-value">PI / USDT</div>
+      </div>
+      <div class="box">
+        <div class="box-label">الحساب</div>
+        <div class="box-value" id="accountName">foufou16700</div>
+      </div>
+      <div class="box">
+        <div class="box-label">العملات المدعومة</div>
+        <div class="box-value">Pi • USD • EUR</div>
+      </div>
     </div>
 
-    <section class="hero">
-      <h2>Trade Skills, Time &amp; Micro-Tasks with Pi</h2>
-      <p>
-        Post quick digital tasks, hire skilled Pioneers around the world, boost listings for higher visibility,
-        and earn Pi directly inside the Pi ecosystem.
-      </p>
-      <div style="display:flex; flex-wrap:wrap; gap:10px;">
-        <button class="btn btn-gold" onclick="payPi(1, 'Featured Listing Boost (24h)')">Boost Task (1 Pi)</button>
-        <button class="btn btn-outline" onclick="payPi(2, 'XTB Verified Seller Badge')">Get Seller Badge (2 Pi)</button>
-      </div>
-      <div class="stats">
-        <div class="stat-box"><strong>5% - 10%</strong><span>Platform Utility Fee</span></div>
-        <div class="stat-box"><strong>Instant</strong><span>Task &amp; Skill Matching</span></div>
-        <div class="stat-box"><strong>Global</strong><span>Pi Pioneer Community</span></div>
-      </div>
-    </section>
-
-    <div class="section-title">
-      <h2>Active Tasks &amp; Digital Services</h2>
+    <div class="actions">
+      <button type="button" class="btn-primary" id="connectBtn">ربط محفظة Pi</button>
+      <button type="button" class="btn-secondary" id="payBtn">تجربة دفع 0.01 Pi</button>
+      <button type="button" class="btn-primary" id="marketsBtn">الأسواق</button>
     </div>
-    <div class="grid" id="tasksGrid"></div>
 
-    <div class="section-title">
-      <h2>Post a New Task</h2>
-    </div>
-    <form class="form-card" onsubmit="addTask(event)">
-      <div class="form-row">
-        <input id="taskTitle" type="text" placeholder="Task title (e.g., Logo Design or Translation)" required />
-        <input id="taskPrice" type="number" step="0.1" min="0.1" placeholder="Reward in Pi (e.g., 1.5)" required />
-        <select id="taskCategory">
-          <option value="Design & Media">Design &amp; Media</option>
-          <option value="Tech & AI">Tech &amp; AI</option>
-          <option value="Writing & Translation">Writing &amp; Translation</option>
-          <option value="Micro-Tasks">Micro-Tasks</option>
-        </select>
-      </div>
-      <input id="taskDesc" type="text" placeholder="Short description of what needs to be done..." style="margin-bottom:12px;" required />
-      <button class="btn btn-primary" type="submit">Publish Task to XTB</button>
-    </form>
+    <div class="status" id="statusBox">جاهز للاختبار داخل Pi Browser.</div>
 
-    <div id="logBox">
-      <strong>Activity Log:</strong>
-      <div id="logs">Ready on Pi Mainnet. Open inside Pi Browser to authenticate and test payments.</div>
+    <div class="markets-box" id="marketsBox">
+      <strong>أزواج Testnet المتاحة:</strong><br />
+      • PI / USDT — وضع محاكاة<br />
+      • PI / USD — وضع محاكاة<br />
+      • PI / EUR — وضع محاكاة
     </div>
   </div>
 
   <script>
-    const Pi = window.Pi;
-    let currentUser = null;
+    (function () {
+      const statusBox = document.getElementById("statusBox");
+      const accountName = document.getElementById("accountName");
+      const marketsBox = document.getElementById("marketsBox");
+      const connectBtn = document.getElementById("connectBtn");
+      const payBtn = document.getElementById("payBtn");
+      const marketsBtn = document.getElementById("marketsBtn");
 
-    const initialTasks = [
-      { id: 1, cat: "Design & Media", title: "Minimalist App Icon & Banner", desc: "Create a clean icon and banner for a Pi utility app.", price: 2 },
-      { id: 2, cat: "Writing & Translation", title: "English ↔ Arabic Content Polish", desc: "Proofread and localize short product descriptions or announcements.", price: 1 },
-      { id: 3, cat: "Tech & AI", title: "Landing Page & UI Review", desc: "Audit layout clarity, responsiveness, and user flow on mobile.", price: 3 },
-      { id: 4, cat: "Micro-Tasks", title: "App Usability Feedback & Testing", desc: "Test navigation, report bugs, and share structured feedback.", price: 0.5 }
-    ];
+      let currentUser = null;
+      let sdkReady = false;
 
-    function logMsg(text) {
-      const logs = document.getElementById("logs");
-      const time = new Date().toLocaleTimeString();
-      logs.innerHTML += `<div>[${time}] ${text}</div>`;
-      document.getElementById("logBox").scrollTop = document.getElementById("logBox").scrollHeight;
-    }
-
-    function renderTasks() {
-      const grid = document.getElementById("tasksGrid");
-      grid.innerHTML = initialTasks.map(t => `
-        <div class="card">
-          <div>
-            <div class="tag">${t.cat}</div>
-            <h3>${t.title}</h3>
-            <p>${t.desc}</p>
-          </div>
-          <div>
-            <div class="price-row">
-              <span class="price">${t.price} Pi</span>
-              <span class="fee-note">Includes XTB service fee</span>
-            </div>
-            <button class="btn btn-primary" style="width:100%; margin-top:10px;" onclick="payPi(${t.price}, '${t.title.replace(/'/g, "")}')">
-              Claim &amp; Pay ${t.price} Pi
-            </button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function addTask(e) {
-      e.preventDefault();
-      const title = document.getElementById("taskTitle").value.trim();
-      const price = parseFloat(document.getElementById("taskPrice").value);
-      const cat = document.getElementById("taskCategory").value;
-      const desc = document.getElementById("taskDesc").value.trim();
-      if (!title || isNaN(price) || price <= 0) return;
-      initialTasks.unshift({ id: Date.now(), cat, title, desc, price });
-      renderTasks();
-      e.target.reset();
-      logMsg(`Published new task: "${title}" (${price} Pi).`);
-    }
-
-    if (Pi) {
-      Pi.init({ version: "2.0", sandbox: false });
-      logMsg("Pi SDK initialized for Mainnet.");
-    } else {
-      logMsg("Pi SDK not detected (normal outside Pi Browser).");
-    }
-
-    async function authenticatePioneer() {
-      if (!Pi) {
-        alert("Please open this app inside Pi Browser to connect your Pi account.");
-        return;
+      function logStatus(msg) {
+        statusBox.textContent = msg;
       }
-      try {
-        const scopes = ["username", "payments"];
-        const onIncompletePaymentFound = (payment) => {
-          logMsg("Incomplete payment found: " + payment.identifier);
-        };
-        const auth = await Pi.authenticate(scopes, onIncompletePaymentFound);
-        currentUser = auth.user;
-        document.getElementById("userStatus").textContent = `Pioneer: @${currentUser.username}`;
-        document.getElementById("authBtn").textContent = `@${currentUser.username}`;
-        logMsg(`Authenticated Pioneer @${currentUser.username} on Mainnet.`);
-      } catch (err) {
-        logMsg("Authentication error: " + (err.message || err));
-      }
-    }
 
-    async function payPi(amount, memo) {
-      if (!Pi) {
-        alert("Open inside Pi Browser to send Pi payments.");
-        return;
+      function initPi() {
+        if (!window.Pi) {
+          logStatus("تنبيه: Pi SDK غير محمّل في هذا المتصفح. افتح الرابط داخل Pi Browser للمصادقة الحقيقية.");
+          return;
+        }
+        try {
+          window.Pi.init({ version: "2.0", sandbox: true });
+          sdkReady = true;
+          logStatus("تم تهيئة Pi SDK (Testnet / sandbox: true). اضغط ربط محفظة Pi.");
+        } catch (err) {
+          logStatus("خطأ في تهيئة Pi SDK: " + (err && err.message ? err.message : String(err)));
+        }
       }
-      if (!currentUser) {
-        await authenticatePioneer();
-        if (!currentUser) return;
+
+      function onIncompletePaymentFound(payment) {
+        logStatus("تم العثور على معاملة غير مكتملة: " + (payment && payment.identifier ? payment.identifier : "غير معروف"));
       }
-      try {
-        await Pi.createPayment(
-          {
-            amount: Number(amount),
-            memo: `XTB: ${memo}`,
-            metadata: { app: "XTB", memo }
-          },
-          {
-            onReadyForServerApproval: (paymentId) => {
-              logMsg("Payment ready for approval: " + paymentId);
-            },
-            onReadyForServerCompletion: (paymentId, txid) => {
-              logMsg(`Payment completed! TXID: ${txid}`);
-            },
-            onCancel: (paymentId) => {
-              logMsg("Payment cancelled: " + paymentId);
-            },
-            onError: (error, payment) => {
-              logMsg("Payment error: " + (error.message || error));
-            }
+
+      async function postJson(path, payload) {
+        const res = await fetch(path, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload || {})
+        });
+        const text = await res.text();
+        let data = text;
+        try {
+          data = JSON.parse(text);
+        } catch (_) {}
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status + " في " + path + ": " + (typeof data === "string" ? data : JSON.stringify(data)));
+        }
+        return data;
+      }
+
+      connectBtn.addEventListener("click", async function () {
+        logStatus("جاري محاولة ربط محفظة Pi...");
+        if (!window.Pi) {
+          logStatus("تعذر الربط: افتح الصفحة داخل Pi Browser حيث يتوفر Pi SDK.");
+          return;
+        }
+        if (!sdkReady) initPi();
+        try {
+          const auth = await window.Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+          currentUser = auth && auth.user ? auth.user : null;
+          if (currentUser && currentUser.username) {
+            accountName.textContent = currentUser.username;
+            logStatus("تم ربط المحفظة بنجاح: @" + currentUser.username);
+          } else {
+            logStatus("تمت المصادقة بنجاح.");
           }
-        );
-      } catch (err) {
-        logMsg("Could not start payment: " + (err.message || err));
-      }
-    }
+        } catch (err) {
+          logStatus("فشل ربط المحفظة: " + (err && err.message ? err.message : String(err)));
+        }
+      });
 
-    renderTasks();
+      payBtn.addEventListener("click", async function () {
+        logStatus("جاري بدء معاملة دفع تجريبية 0.01 Pi...");
+        if (!window.Pi) {
+          logStatus("تعذر الدفع: Pi SDK غير متوفر خارج Pi Browser.");
+          return;
+        }
+        if (!sdkReady) initPi();
+        try {
+          await window.Pi.createPayment(
+            {
+              amount: 0.01,
+              memo: "XTB Testnet Payment Test",
+              metadata: { app: "XTB.testnet", env: "sandbox" }
+            },
+            {
+              onReadyForServerApproval: async function (paymentId) {
+                logStatus("إرسال طلب approve للخادم... ID: " + paymentId);
+                await postJson("/api/payments/approve", { paymentId: paymentId });
+                logStatus("تمت الموافقة (approve) على ID: " + paymentId);
+              },
+              onReadyForServerCompletion: async function (paymentId, txid) {
+                logStatus("إرسال طلب complete للخادم... TXID: " + txid);
+                await postJson("/api/payments/complete", { paymentId: paymentId, txid: txid });
+                logStatus("اكتملت المعاملة التجريبية بنجاح! TXID: " + txid);
+              },
+              onCancel: function (paymentId) {
+                logStatus("تم إلغاء المعاملة: " + paymentId);
+              },
+              onError: function (error, payment) {
+                logStatus("خطأ أثناء الدفع: " + (error && error.message ? error.message : String(error)));
+              }
+            }
+          );
+        } catch (err) {
+          logStatus("فشل بدء الدفع: " + (err && err.message ? err.message : String(err)));
+        }
+      });
+
+      marketsBtn.addEventListener("click", function () {
+        const isOpen = marketsBox.style.display === "block";
+        marketsBox.style.display = isOpen ? "none" : "block";
+        logStatus(isOpen ? "تم إغلاق قائمة الأسواق." : "تم عرض قائمة الأسواق التجريبية.");
+      });
+
+      initPi();
+    })();
   </script>
 </body>
 </html>
