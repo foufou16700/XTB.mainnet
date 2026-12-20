@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XTB – Pi Mainnet</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<style>
+:root{--bg:#10141f;--card:#171c2b;--line:#2a3148;--text:#eef1f8;--mute:#98a2bd;--gold:#f5b942;--ok:#4fd39a;--err:#ff7a7a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,Arial,sans-serif;display:flex;justify-content:center;padding:20px}
+main{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;align-self:flex-start}
+.net{display:inline-block;font-size:13px;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:3px 12px}
+h1{font-size:24px;line-height:1.4;margin:16px 0 8px}
+p{color:var(--mute);line-height:1.8;margin:0 0 18px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+dl div{border:1px solid var(--line);border-radius:12px;padding:12px}
+dt{font-size:12px;color:var(--mute)}
+dd{margin:4px 0 0;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button{flex:1;min-width:150px;font:inherit;font-weight:600;border:0;border-radius:12px;padding:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#connect{background:var(--gold);color:#1b1500}
+#pay{background:#2b3552;color:var(--text)}
+button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#status{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.8;word-break:break-word}
+.ok{color:var(--ok)}.err{color:var(--err)}
+</style>
+</head>
+<body>
+<main>
+  <span class="net">XTB · Pi Mainnet</span>
+  <h1>منصة XTB لتداول العملات وPi</h1>
+  <p>اربط محفظة Pi ثم نفّذ دفعة حقيقية صغيرة للتأكد من عمل الدفع على Mainnet.</p>
+  <dl>
+    <div><dt>الشبكة</dt><dd>Mainnet</dd></div>
+    <div><dt>الحساب</dt><dd id="user">غير متصل</dd></div>
+  </dl>
+  <div class="row">
+    <button id="connect">ربط محفظة Pi</button>
+    <button id="pay" disabled>دفع 0.01 Pi</button>
+  </div>
+  <div id="status">افتح هذه الصفحة من Pi Browser.</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const statusEl = $("status");
+const say = (msg, cls) => { statusEl.textContent = msg; statusEl.className = cls || ""; };
+
+async function api(path, data) {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(data),
+  });
+  const out = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(out.error || out.message || ("HTTP " + res.status));
+  return out;
+}
+
+async function onIncompletePaymentFound(payment) {
+  try {
+    const txid = payment.transaction && payment.transaction.txid;
+    if (txid) await api("/api/complete", { paymentId: payment.identifier, txid });
+    else await api("/api/incomplete", { payment });
+    say(txid ? "تم إكمال دفعة سابقة غير مكتملة. يمكنك المحاولة الآن." : "توجد دفعة سابقة قيد الانتظار. أعد المحاولة بعد دقيقة.", "ok");
+  } catch (e) {
+    say("تعذرت معالجة دفعة سابقة: " + e.message, "err");
+  }
+}
+
+if (window.Pi) {
+  Pi.init({ version: "2.0" });
+} else {
+  say("لم يتم العثور على Pi SDK. افتح الصفحة من Pi Browser.", "err");
+}
+
+$("connect").addEventListener("click", async () => {
+  if (!window.Pi) return say("افتح الصفحة من Pi Browser.", "err");
+  say("جارٍ ربط المحفظة...");
+  try {
+    const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
+    $("user").textContent = auth.user.username;
+    $("pay").disabled = false;
+    say("تم الربط بنجاح. يمكنك الآن إجراء الدفع.", "ok");
+  } catch (e) {
+    say("فشل الربط: " + (e.message || e), "err");
+  }
+});
+
+$("pay").addEventListener("click", () => {
+  $("pay").disabled = true;
+  say("جارٍ إنشاء الدفعة...");
+  Pi.createPayment(
+    { amount: 0.01, memo: "XTB Mainnet payment", metadata: { app: "xtb", network: "mainnet" } },
+    {
+      onReadyForServerApproval: (paymentId) =>
+        api("/api/approve", { paymentId }).catch((e) => say("فشل اعتماد الدفعة: " + e.message, "err")),
+      onReadyForServerCompletion: (paymentId, txid) =>
+        api("/api/complete", { paymentId, txid })
+          .then(() => { say("اكتملت الدفعة بنجاح. المعاملة: " + txid, "ok"); $("pay").disabled = false; })
+          .catch((e) => say("فشل إكمال الدفعة: " + e.message, "err")),
+      onCancel: () => { say("أُلغيت الدفعة."); $("pay").disabled = false; },
+      onError: (error) => { say("خطأ في الدفع: " + (error.message || error), "err"); $("pay").disabled = false; },
+    }
+  );
+});
+</script>
+</body>
+</html>
