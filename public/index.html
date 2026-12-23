@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XTB – Pi Mainnet</title>
+<title>XTB – Pi Mainnet | سياسة الخصوصية</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 :root{--bg:#10141f;--card:#171c2b;--line:#2a3148;--text:#eef1f8;--mute:#98a2bd;--gold:#f5b942;--ok:#4fd39a;--err:#ff7a7a}
@@ -25,6 +25,12 @@ button:disabled{opacity:.5;cursor:not-allowed}
 button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 #status{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;line-height:1.8;word-break:break-word}
 .ok{color:var(--ok)}.err{color:var(--err)}
+.legal{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:12px;flex-wrap:wrap;font-size:13px}
+.legal a{color:var(--gold);text-decoration:none}
+.legal a:hover{text-decoration:underline}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:12px;background:#121724}
+summary{cursor:pointer;font-weight:600;color:var(--text)}
+details p{margin:10px 0 0;font-size:13px}
 </style>
 </head>
 <body>
@@ -41,6 +47,17 @@ button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
     <button id="pay" disabled>دفع 0.01 Pi</button>
   </div>
   <div id="status">افتح هذه الصفحة من Pi Browser.</div>
+
+  <nav class="legal" aria-label="روابط قانونية">
+    <a href="#privacy-policy">سياسة الخصوصية</a>
+    <a href="https://xtb-mainnet.amine-ahmed16700.workers.dev/privacy-policy" target="_blank" rel="noopener">رابط الخصوصية (HTTPS)</a>
+    <a href="https://xtb-mainnet.amine-ahmed16700.workers.dev/terms-of-service" target="_blank" rel="noopener">شروط الاستخدام</a>
+  </nav>
+
+  <details id="privacy-policy">
+    <summary>Privacy Policy – سياسة الخصوصية</summary>
+    <p>لا يقوم تطبيق XTB بتخزين عبارات الاسترداد (24 كلمة) أو المفاتيح الخاصة. يُستخدم اسم المستخدم ومعرّف الدفع على شبكة Pi Mainnet فقط لإتمام واعتماد المعاملات المطلوبة.</p>
+  </details>
 </main>
 <script>
 const $ = (id) => document.getElementById(id);
